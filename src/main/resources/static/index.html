@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Upload File</title>
+    <style>
+        body {
+            font-family: Arial;
+            padding: 40px;
+            background: #f4f4f4;
+        }
+
+        input,
+        button {
+            padding: 10px;
+            margin: 10px 0;
+            width: 300px;
+        }
+
+        button {
+            cursor: pointer;
+        }
+
+        #result {
+            margin-top: 20px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h2>Upload File</h2>
+    <input type="file" id="fileInput"><br>
+    <button onclick="uploadFile()">Upload</button>
+    <p id="result"></p>
+
+    <script>
+        function uploadFile() {
+            const file = document.getElementById('fileInput').files[0];
+            if (!file) { alert("Please select a file"); return; }
+
+            const formData = new FormData();
+            formData.append("file", file); // matches your API requestPart
+
+            fetch('http://localhost:9090/uploads', {
+
+                method: 'POST',
+                body: formData
+            })
+                .then(res => res.text())
+                .then(data => {
+                    document.getElementById('result').innerText = data;
+                })
+                .catch(err => {
+                    document.getElementById('result').innerText = "Error: " + err;
+                });
+        }
+    </script>
+
+</body>
+
+</html>
